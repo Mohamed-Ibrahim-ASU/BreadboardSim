@@ -3,13 +3,13 @@
 <data>DIODE {r} {1} {2} is=1e-12 n=3 rser=9</data>
 </model>
 <model name="Yellow" footprint="led" colour="#FFFF00">
-<data>DIODE {r} {1} {2} is=1e-19 n=2 rser=1.5</data>
+<data>DIODE {r} {1} {2} is=1e-13 n=3.1 rser=1.5</data>
 </model>
 <model name="Orange" footprint="led" colour="#FF8800">
-<data>DIODE {r} {1} {2} is=1e-19 n=2 rser=1.5</data>
+<data>DIODE {r} {1} {2} is=1e-13 n=3.1 rser=1.5</data>
 </model>
 <model name="Green" footprint="led" colour="#00FF00">
-<data>DIODE {r} {1} {2} is=1e-19 n=2 rser=1.5</data>
+<data>DIODE {r} {1} {2} is=1e-13 n=3.1 rser=1.5</data>
 </model>
 
 <model name="Blue" footprint="led" colour="#0000FF" >

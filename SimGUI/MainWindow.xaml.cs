@@ -174,13 +174,15 @@ namespace SimGUI
             DrawArea.MouseLeave += (s, e) => {
                 CustomTooltip.Visibility = Visibility.Hidden;
                 lastHitBox = Rect.Empty;
+                if (clonePreview != null)
+                    clonePreview.Visibility = Visibility.Hidden;
             };
 
             PopulateMenu(Devices_Resistors, Constants.E6, 0, 7, "Ω Resistor", "Resistor");
             PopulateMenu(Devices_Capacitors, Constants.E3, -10, -7, "F Capacitor", "Capacitor");
             PopulateMenu(Devices_ElectroCapacitors, Constants.E3, -6, -3, "F Capacitor", "Electrolytic Capacitor");
 
-            PopulateMenuWithModels(Devices_DigitalIC, "Integrated Circuit", "res/models/ics.xml", "Digital");
+            PopulateDigitalICs();
             PopulateMenuWithModels(Devices_AnalogIC, "Integrated Circuit", "res/models/ics.xml", "Analog");
             PopulateMenuWithModels(Devices_Diodes, "Diode", "res/models/diodes.xml");
             PopulateMenuWithModels(Devices_ZenerDiodes, "Zener Diode", "res/models/zeners.xml");
@@ -414,6 +416,11 @@ namespace SimGUI
         private void DrawArea_MouseMove(object sender, MouseEventArgs e)
         {
             Point currentPos = e.GetPosition(DrawArea);
+            if (clonePreview != null)
+            {
+                clonePreview.MoveTo(currentPos);
+                clonePreview.Visibility = Visibility.Visible;
+            }
             
             if (Math.Abs(currentPos.X - lastMousePos.X) < 2 && Math.Abs(currentPos.Y - lastMousePos.Y) < 2) 
             {
@@ -429,6 +436,19 @@ namespace SimGUI
 private void UpdateHoverBox(Point mousePos)
         {
             if (circuit == null) return;
+
+            if (PendingLeadedClone != null)
+            {
+                string text = GetComponentPlacementLabel(PendingLeadedClone) + "\nClick the first hole";
+                CustomTooltipText.Text = text;
+                lastRenderedText = text;
+                CustomTooltip.Visibility = Visibility.Visible;
+                double scale = 1.0 / CurrentZoomFactor;
+                CustomTooltip.RenderTransform = new ScaleTransform(scale, scale);
+                Canvas.SetLeft(CustomTooltip, mousePos.X + 15 * scale);
+                Canvas.SetTop(CustomTooltip, mousePos.Y + 15 * scale);
+                return;
+            }
 
             DependencyObject hitElement = null;
             VisualTreeHelper.HitTest(DrawArea, null, new HitTestResultCallback(result =>
@@ -1818,6 +1838,29 @@ else
             }
         }
 
+        private void PopulateDigitalICs()
+        {
+            var series4000 = new TreeViewItem { Header = "4000 Series" };
+            var series74LS = new TreeViewItem { Header = "74LS Series" };
+            var series74HC = new TreeViewItem { Header = "74HC Series" };
+            Devices_DigitalIC.Items.Add(series4000);
+            Devices_DigitalIC.Items.Add(series74LS);
+            Devices_DigitalIC.Items.Add(series74HC);
+
+            foreach (string model in Component.GetModelNames("res/models/ics.xml", "Digital"))
+            {
+                TreeViewItem series = Devices_DigitalIC;
+                if (model.StartsWith("74LS", StringComparison.OrdinalIgnoreCase))
+                    series = series74LS;
+                else if (model.StartsWith("74HC", StringComparison.OrdinalIgnoreCase))
+                    series = series74HC;
+                else if (Regex.IsMatch(model, @"^4[0-9]{3}\b"))
+                    series = series4000;
+
+                series.Items.Add(new TreeViewItem { Header = new ComponentData("Integrated Circuit", 0, model, model) });
+            }
+        }
+
         //Populate a TreeViewItem with items from a model database
         private void PopulateMenuWithModels(TreeViewItem root, string componentType, string modelFile, string category = null, string suffix = "")
         {
@@ -1936,12 +1979,193 @@ else
             }
         }
 
+        private ComponentData searchPlacement;
+        private Component clonePreview;
+
+        private static IEnumerable<ComponentData> FindComponents(ItemsControl parent, string query, bool categoryMatches = false)
+        {
+            foreach (TreeViewItem item in parent.Items.OfType<TreeViewItem>())
+            {
+                if (item.Header is ComponentData component)
+                {
+                    if (categoryMatches || ContainsSearchText(component.Label, query) ||
+                        ContainsSearchText(component.ComponentModel, query) ||
+                        ContainsSearchText(Regex.Replace(component.ComponentModel ?? "",
+                            @"(?<=^74)[A-Z]+(?=\d)", "", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant), query))
+                        yield return component;
+                }
+                else
+                {
+                    foreach (ComponentData match in FindComponents(item, query,
+                        categoryMatches || ContainsSearchText(item.Header as string, query)))
+                        yield return match;
+                }
+            }
+        }
+
+        private static bool ContainsSearchText(string text, string query)
+        {
+            return text != null && text.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+        private void ComponentSearch_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            string query = ComponentSearch.Text.Trim();
+            bool searching = query.Length != 0;
+            DevicePicker.Visibility = searching ? Visibility.Hidden : Visibility.Visible;
+            ComponentMatches.Visibility = searching ? Visibility.Visible : Visibility.Collapsed;
+            ComponentMatches.ItemsSource = searching ? FindComponents(DevicePicker, query).ToList() : null;
+            if (!searching)
+            {
+                searchPlacement = null;
+                UpdatePrompt();
+            }
+            else if (ComponentMatches.Items.Count > 0)
+            {
+                ComponentMatches.SelectedIndex = 0;
+                ComponentMatches.ScrollIntoView(ComponentMatches.SelectedItem);
+            }
+        }
+
+        private void ComponentMatches_PreviewMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            if (ItemsControl.ContainerFromElement(ComponentMatches, e.OriginalSource as DependencyObject)
+                is ListBoxItem item && item.Content is ComponentData component)
+                ArmSearchResult(component);
+        }
+
+        private void ArmSearchResult(ComponentData component)
+        {
+            searchPlacement = component;
+            SelectTool("COMPONENT");
+            DrawArea.Focus();
+        }
+
+        private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.F && Keyboard.Modifiers == ModifierKeys.Control)
+            {
+                ComponentSearch.Focus();
+                ComponentSearch.SelectAll();
+                e.Handled = true;
+            }
+            else if (e.Key == Key.Escape && (ComponentSearch.Text.Length != 0 || ComponentSearch.IsKeyboardFocusWithin))
+            {
+                searchPlacement = null;
+                ComponentSearch.Clear();
+                circuit.PurgeUnfinished();
+                DrawArea.Focus();
+                UpdatePrompt();
+                e.Handled = true;
+            }
+            else if (ComponentSearch.IsKeyboardFocusWithin || ComponentMatches.IsKeyboardFocusWithin)
+            {
+                int count = ComponentMatches.Items.Count;
+                if (count > 0 && (e.Key == Key.Up || e.Key == Key.Down))
+                {
+                    int step = e.Key == Key.Up ? -1 : 1;
+                    ComponentMatches.SelectedIndex = Math.Max(0, Math.Min(count - 1, ComponentMatches.SelectedIndex + step));
+                    ComponentMatches.ScrollIntoView(ComponentMatches.SelectedItem);
+                    e.Handled = true;
+                }
+                else if (e.Key == Key.Enter && ComponentMatches.SelectedItem is ComponentData component)
+                {
+                    ArmSearchResult(component);
+                    e.Handled = true;
+                }
+            }
+            else if (e.Key == Key.D && Keyboard.Modifiers == ModifierKeys.Control &&
+                circuit.GetSelectedComponent() is Component selected)
+            {
+                BeginClonePlacement(selected);
+                e.Handled = true;
+            }
+        }
+
+        private void DrawArea_CloneMouseButton(object sender, MouseButtonEventArgs e)
+        {
+            if ((clonePreview != null || PendingLeadedClone != null) && e.ChangedButton == MouseButton.Right)
+            {
+                if (e.ButtonState == MouseButtonState.Released)
+                {
+                    CancelClonePlacement();
+                    UpdatePrompt();
+                }
+                e.Handled = true;
+            }
+            if (e.ChangedButton != MouseButton.Middle)
+                return;
+
+            for (DependencyObject hit = e.OriginalSource as Visual; hit != null && hit != DrawArea;
+                hit = VisualTreeHelper.GetParent(hit))
+            {
+                if (hit is Component component)
+                {
+                    if (e.ButtonState == MouseButtonState.Released)
+                        BeginClonePlacement(component);
+                    e.Handled = true;
+                    return;
+                }
+            }
+        }
+
+        private void BeginClonePlacement(Component source)
+        {
+            SelectTool("COMPONENT");
+            Component copy = source.CreatePlacementCopy();
+            if (copy is LeadedComponent leaded)
+            {
+                PendingLeadedClone = leaded;
+                if (DrawArea.IsMouseOver)
+                    UpdateHoverBox(Mouse.GetPosition(DrawArea));
+            }
+            else
+            {
+                clonePreview = copy;
+                clonePreview.IsHitTestVisible = false;
+                clonePreview.Opacity = 0.5;
+                Canvas.SetZIndex(clonePreview, 1);
+                clonePreview.MoveTo(Mouse.GetPosition(DrawArea));
+                DrawArea.Children.Add(clonePreview);
+            }
+            DrawArea.Focus();
+            UpdatePrompt();
+        }
+
+        internal void CancelClonePlacement()
+        {
+            if (PendingLeadedClone != null)
+            {
+                PendingLeadedClone = null;
+                CustomTooltip.Visibility = Visibility.Hidden;
+                lastRenderedText = "";
+            }
+
+            if (clonePreview == null)
+                return;
+
+            DrawArea.Children.Remove(clonePreview);
+            clonePreview = null;
+        }
+
+        internal Component ClonePreview => clonePreview;
+        internal LeadedComponent PendingLeadedClone { get; private set; }
+
+        private static string GetComponentPlacementLabel(Component component)
+        {
+            string label = string.IsNullOrEmpty(component.ComponentModel) ? component.ComponentType : component.ComponentModel;
+            if (!string.IsNullOrEmpty(component.ComponentValue.ID))
+                label = component.ComponentValue + " " + label;
+            return label;
+        }
+
         private void Window_KeyDown(object sender, KeyEventArgs e)
         {
             switch (e.Key)
             {
                 case Key.Escape:
                     circuit.PurgeUnfinished();
+                    UpdatePrompt();
                     break;
                 default:
                     if (circuit.GetSelectedComponent() != null)
@@ -1954,6 +2178,9 @@ else
 
         public ComponentData GetSelectedComponent()
         {
+            if (searchPlacement != null)
+                return searchPlacement;
+
             if (DevicePicker.SelectedItem is TreeViewItem ti && ti.Header is ComponentData cd) 
             {
                 return cd;
@@ -1996,9 +2223,24 @@ else
                     Prompt.Text = Breadboard.StartedWire ? "Click to finish placing wire" : "Click to start placing wire";
                     break;
                 case "COMPONENT":
+                    if (PendingLeadedClone != null)
+                    {
+                        Prompt.Text = "Click the first hole for " + GetComponentPlacementLabel(PendingLeadedClone);
+                        break;
+                    }
+                    if (clonePreview != null)
+                    {
+                        Prompt.Text = "Click to place copy of " + GetComponentPlacementLabel(clonePreview);
+                        break;
+                    }
+                    if (Breadboard.StartedLeadedComponent)
+                    {
+                        Prompt.Text = "Click to finish placing " + GetComponentPlacementLabel(Breadboard.NewLeadedComponent);
+                        break;
+                    }
                     ComponentData selectedComponent = GetSelectedComponent();
                     if (selectedComponent != null)
-                        Prompt.Text = Breadboard.StartedLeadedComponent ? "Click to finish placing " + selectedComponent.Label : "Click to place " + selectedComponent.Label;
+                        Prompt.Text = "Click to place " + selectedComponent.Label;
                     else
                         Prompt.Text = "Select a component type from the panel on the left";
                     break;
@@ -2044,8 +2286,20 @@ else
 
         private void DevicePicker_SelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
         {
+            searchPlacement = null;
             if (GetSelectedComponent() != null)
                 SelectTool("COMPONENT");
+        }
+
+        private void DevicePicker_PreviewMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            if ((searchPlacement != null || clonePreview != null || PendingLeadedClone != null) &&
+                DevicePicker.SelectedItem is TreeViewItem selected &&
+                selected.IsMouseOver && selected.Header is ComponentData)
+            {
+                searchPlacement = null;
+                SelectTool("COMPONENT");
+            }
         }
         
         private void RunSimulation_Executed(object sender, ExecutedRoutedEventArgs e)

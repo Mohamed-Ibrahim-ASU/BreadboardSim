@@ -3,6 +3,7 @@
 <data>RES {r}.R1 {8} {5}  res=5000
 RES {r}.R2 {5} {r}.VL res=5000
 RES {r}.R3 {r}.VL {1} res=5000
+RES {r}.Rreset {4} {8} res=100000
 OPAMP {r}.U1 {6} {5} {r}.UC {1} {8}
 OPAMP {r}.U2 {r}.VL {2} {r}.LC {1} {8}
 LOGIC_NOT {r}.U3 {4} {r}.R_INV {1} {8}
@@ -53,12 +54,12 @@ RES {r}.RbiasN {r}.inN {4} res=1e9</data>
 </model>
 
 <model name="LM358 Op-amp" category="Analog" footprint="DIP8-SMALLFONT">
-<data>OPAMP {r}a {r}.ainP {r}.ainN {1} {4} {8} rin=2e6 vosatp=1.2 vosatn=0.6 rout=20 slew=0.5e6 gbw=1e6
+<data>OPAMP {r}a {r}.ainP {r}.ainN {1} {4} {8} rin=2e6 vosatp=1.2 vosatn=0.02 rout=20 slew=0.5e6 gbw=1e6
 RES {r}.R1a {3} {r}.ainP res=1
 RES {r}.R2a {2} {r}.ainN res=1
 RES {r}.RbiasPa {r}.ainP {4} res=1e9
 RES {r}.RbiasNa {r}.ainN {4} res=1e9
-OPAMP {r}b {r}.binP {r}.binN {7} {4} {8} rin=2e6 vosatp=1.2 vosatn=0.6 rout=20 slew=0.5e6 gbw=1e6
+OPAMP {r}b {r}.binP {r}.binN {7} {4} {8} rin=2e6 vosatp=1.2 vosatn=0.02 rout=20 slew=0.5e6 gbw=1e6
 RES {r}.R1b {5} {r}.binP res=1
 RES {r}.R2b {6} {r}.binN res=1
 RES {r}.RbiasPb {r}.binP {4} res=1e9
@@ -71,6 +72,64 @@ RES {r}.RbiasNb {r}.binN {4} res=1e9</data>
 <label pin="6" name="Inverting Input B (-)"/>
 <label pin="7" name="Output B"/>
 <label pin="8" name="Supply Voltage (V+)"/>
+</model>
+
+<model name="TLV9062 Op-amp" category="Analog" footprint="DIP8-SMALLFONT">
+<data>OPAMP {r}a {r}.ainP {r}.ainN {1} {4} {8} rin=1e12 vosatp=0.02 vosatn=0.02 rout=20 slew=6.5e6 gbw=10e6
+RES {r}.R1a {3} {r}.ainP res=1
+RES {r}.R2a {2} {r}.ainN res=1
+RES {r}.RbiasPa {r}.ainP {4} res=1e9
+RES {r}.RbiasNa {r}.ainN {4} res=1e9
+OPAMP {r}b {r}.binP {r}.binN {7} {4} {8} rin=1e12 vosatp=0.02 vosatn=0.02 rout=20 slew=6.5e6 gbw=10e6
+RES {r}.R1b {5} {r}.binP res=1
+RES {r}.R2b {6} {r}.binN res=1
+RES {r}.RbiasPb {r}.binP {4} res=1e9
+RES {r}.RbiasNb {r}.binN {4} res=1e9</data>
+<label pin="1" name="Output A"/>
+<label pin="2" name="Inverting Input A (-)"/>
+<label pin="3" name="Non-Inverting Input A (+)"/>
+<label pin="4" name="Ground (V-)"/>
+<label pin="5" name="Non-Inverting Input B (+)"/>
+<label pin="6" name="Inverting Input B (-)"/>
+<label pin="7" name="Output B"/>
+<label pin="8" name="Supply Voltage (V+)"/>
+</model>
+
+<model name="LMV358 Op-amp" category="Analog" footprint="DIP8-SMALLFONT">
+<data>OPAMP {r}a {r}.ainP {r}.ainN {1} {4} {8} rin=1e8 vosatp=0.07 vosatn=0.07 rout=20 slew=1e6 gbw=1e6
+RES {r}.R1a {3} {r}.ainP res=1
+RES {r}.R2a {2} {r}.ainN res=1
+RES {r}.RbiasPa {r}.ainP {4} res=1e9
+RES {r}.RbiasNa {r}.ainN {4} res=1e9
+OPAMP {r}b {r}.binP {r}.binN {7} {4} {8} rin=1e8 vosatp=0.07 vosatn=0.07 rout=20 slew=1e6 gbw=1e6
+RES {r}.R1b {5} {r}.binP res=1
+RES {r}.R2b {6} {r}.binN res=1
+RES {r}.RbiasPb {r}.binP {4} res=1e9
+RES {r}.RbiasNb {r}.binN {4} res=1e9</data>
+<label pin="1" name="Output A"/>
+<label pin="2" name="Inverting Input A (-)"/>
+<label pin="3" name="Non-Inverting Input A (+)"/>
+<label pin="4" name="Ground (V-)"/>
+<label pin="5" name="Non-Inverting Input B (+)"/>
+<label pin="6" name="Inverting Input B (-)"/>
+<label pin="7" name="Output B"/>
+<label pin="8" name="Supply Voltage (V+)"/>
+</model>
+
+<model name="OPA356 Op-amp" category="Analog" footprint="DIP8-SMALLFONT">
+<data>OPAMP {r} {r}.inP {r}.inN {6} {4} {7} rin=1e12 vosatp=0.1 vosatn=0.1 rout=20 slew=300e6 gbw=200e6
+RES {r}.R1 {3} {r}.inP res=1
+RES {r}.R2 {2} {r}.inN res=1
+RES {r}.RbiasP {r}.inP {4} res=1e9
+RES {r}.RbiasN {r}.inN {4} res=1e9</data>
+<label pin="1" name="No Connect"/>
+<label pin="2" name="Inverting Input"/>
+<label pin="3" name="Non-Inverting Input"/>
+<label pin="4" name="Negative Supply"/>
+<label pin="5" name="No Connect"/>
+<label pin="6" name="Output"/>
+<label pin="7" name="Positive Supply"/>
+<label pin="8" name="No Connect"/>
 </model>
 
 <model name="TL074 Op-amp" category="Analog" footprint="DIP14">
@@ -110,22 +169,22 @@ RES {r}.RbiasNd {r}.dinN {11} res=1e9</data>
 <label pin="14" name="Output 4"/>
 </model>
 <model name="LM324 Op-amp" category="Analog" footprint="DIP14">
-<data>OPAMP {r}a {r}.ainP {r}.ainN {1} {11} {4} rin=2e6 vosatp=1.2 vosatn=0.6 rout=20 slew=0.5e6 gbw=1e6
+<data>OPAMP {r}a {r}.ainP {r}.ainN {1} {11} {4} rin=2e6 vosatp=1.2 vosatn=0.02 rout=20 slew=0.5e6 gbw=1e6
 RES {r}.R1a {3} {r}.ainP res=1
 RES {r}.R2a {2} {r}.ainN res=1
 RES {r}.RbiasPa {r}.ainP {11} res=1e9
 RES {r}.RbiasNa {r}.ainN {11} res=1e9
-OPAMP {r}b {r}.binP {r}.binN {7} {11} {4} rin=2e6 vosatp=1.2 vosatn=0.6 rout=20 slew=0.5e6 gbw=1e6
+OPAMP {r}b {r}.binP {r}.binN {7} {11} {4} rin=2e6 vosatp=1.2 vosatn=0.02 rout=20 slew=0.5e6 gbw=1e6
 RES {r}.R1b {5} {r}.binP res=1
 RES {r}.R2b {6} {r}.binN res=1
 RES {r}.RbiasPb {r}.binP {11} res=1e9
 RES {r}.RbiasNb {r}.binN {11} res=1e9
-OPAMP {r}c {r}.cinP {r}.cinN {8} {11} {4} rin=2e6 vosatp=1.2 vosatn=0.6 rout=20 slew=0.5e6 gbw=1e6
+OPAMP {r}c {r}.cinP {r}.cinN {8} {11} {4} rin=2e6 vosatp=1.2 vosatn=0.02 rout=20 slew=0.5e6 gbw=1e6
 RES {r}.R1c {10} {r}.cinP res=1
 RES {r}.R2c {9} {r}.cinN res=1
 RES {r}.RbiasPc {r}.cinP {11} res=1e9
 RES {r}.RbiasNc {r}.cinN {11} res=1e9
-OPAMP {r}d {r}.dinP {r}.dinN {14} {11} {4} rin=2e6 vosatp=1.2 vosatn=0.6 rout=20 slew=0.5e6 gbw=1e6
+OPAMP {r}d {r}.dinP {r}.dinN {14} {11} {4} rin=2e6 vosatp=1.2 vosatn=0.02 rout=20 slew=0.5e6 gbw=1e6
 RES {r}.R1d {12} {r}.dinP res=1
 RES {r}.R2d {13} {r}.dinN res=1
 RES {r}.RbiasPd {r}.dinP {11} res=1e9
@@ -860,6 +919,456 @@ LOGIC_LS93_STAGE {r}d {8} {2} {3} {11} {10} {5} ttl=1 rin=33000</data>
 
 <model name="74LS283 4-Bit Full Adder" category="Digital" footprint="DIP16">
 <data>LOGIC_ADDER4 {r} {5} {3} {14} {12} {6} {2} {15} {11} {7} {4} {1} {13} {10} {9} {8} {16} ttl=1 rin=33000</data>
+<label pin="1" name="S2"/>
+<label pin="2" name="B2"/>
+<label pin="3" name="A2"/>
+<label pin="4" name="S1"/>
+<label pin="5" name="A1"/>
+<label pin="6" name="B1"/>
+<label pin="7" name="C0"/>
+<label pin="8" name="GND"/>
+<label pin="9" name="C4"/>
+<label pin="10" name="S4"/>
+<label pin="11" name="B4"/>
+<label pin="12" name="A4"/>
+<label pin="13" name="S3"/>
+<label pin="14" name="A3"/>
+<label pin="15" name="B3"/>
+<label pin="16" name="VCC"/>
+</model>
+
+<model name="74HC00 Quad NAND" category="Digital" footprint="DIP14">
+<data>LOGIC_NAND {r}a {1} {2} {3} {7} {14} cmos=1 rin=1e9 rout=50
+LOGIC_NAND {r}b {4} {5} {6} {7} {14} cmos=1 rin=1e9 rout=50
+LOGIC_NAND {r}c {9} {10} {8} {7} {14} cmos=1 rin=1e9 rout=50
+LOGIC_NAND {r}d {12} {13} {11} {7} {14} cmos=1 rin=1e9 rout=50</data>
+<label pin="1" name="1A"/>
+<label pin="2" name="1B"/>
+<label pin="3" name="1Y"/>
+<label pin="4" name="2A"/>
+<label pin="5" name="2B"/>
+<label pin="6" name="2Y"/>
+<label pin="7" name="GND"/>
+<label pin="8" name="3Y"/>
+<label pin="9" name="3A"/>
+<label pin="10" name="3B"/>
+<label pin="11" name="4Y"/>
+<label pin="12" name="4A"/>
+<label pin="13" name="4B"/>
+<label pin="14" name="VCC"/>
+</model>
+
+<model name="74HC02 Quad NOR" category="Digital" footprint="DIP14">
+<data>LOGIC_NOR {r}a {2} {3} {1} {7} {14} cmos=1 rin=1e9 rout=50
+LOGIC_NOR {r}b {5} {6} {4} {7} {14} cmos=1 rin=1e9 rout=50
+LOGIC_NOR {r}c {8} {9} {10} {7} {14} cmos=1 rin=1e9 rout=50
+LOGIC_NOR {r}d {11} {12} {13} {7} {14} cmos=1 rin=1e9 rout=50</data>
+<label pin="1" name="1Y"/>
+<label pin="2" name="1A"/>
+<label pin="3" name="1B"/>
+<label pin="4" name="2Y"/>
+<label pin="5" name="2A"/>
+<label pin="6" name="2B"/>
+<label pin="7" name="GND"/>
+<label pin="8" name="3A"/>
+<label pin="9" name="3B"/>
+<label pin="10" name="3Y"/>
+<label pin="11" name="4A"/>
+<label pin="12" name="4B"/>
+<label pin="13" name="4Y"/>
+<label pin="14" name="VCC"/>
+</model>
+
+<model name="74HC04 Hex Inverter" category="Digital" footprint="DIP14">
+<data>LOGIC_NOT {r}a {1} {2} {7} {14} cmos=1 rin=1e9 rout=50
+LOGIC_NOT {r}b {3} {4} {7} {14} cmos=1 rin=1e9 rout=50
+LOGIC_NOT {r}c {5} {6} {7} {14} cmos=1 rin=1e9 rout=50
+LOGIC_NOT {r}d {9} {8} {7} {14} cmos=1 rin=1e9 rout=50
+LOGIC_NOT {r}e {11} {10} {7} {14} cmos=1 rin=1e9 rout=50
+LOGIC_NOT {r}f {13} {12} {7} {14} cmos=1 rin=1e9 rout=50</data>
+<label pin="1" name="1A"/>
+<label pin="2" name="1Y"/>
+<label pin="3" name="2A"/>
+<label pin="4" name="2Y"/>
+<label pin="5" name="3A"/>
+<label pin="6" name="3Y"/>
+<label pin="7" name="GND"/>
+<label pin="8" name="4Y"/>
+<label pin="9" name="4A"/>
+<label pin="10" name="5Y"/>
+<label pin="11" name="5A"/>
+<label pin="12" name="6Y"/>
+<label pin="13" name="6A"/>
+<label pin="14" name="VCC"/>
+</model>
+
+<model name="74HC08 Quad AND" category="Digital" footprint="DIP14">
+<data>LOGIC_AND {r}a {1} {2} {3} {7} {14} cmos=1 rin=1e9 rout=50
+LOGIC_AND {r}b {4} {5} {6} {7} {14} cmos=1 rin=1e9 rout=50
+LOGIC_AND {r}c {9} {10} {8} {7} {14} cmos=1 rin=1e9 rout=50
+LOGIC_AND {r}d {12} {13} {11} {7} {14} cmos=1 rin=1e9 rout=50</data>
+<label pin="1" name="1A"/>
+<label pin="2" name="1B"/>
+<label pin="3" name="1Y"/>
+<label pin="4" name="2A"/>
+<label pin="5" name="2B"/>
+<label pin="6" name="2Y"/>
+<label pin="7" name="GND"/>
+<label pin="8" name="3Y"/>
+<label pin="9" name="3A"/>
+<label pin="10" name="3B"/>
+<label pin="11" name="4Y"/>
+<label pin="12" name="4A"/>
+<label pin="13" name="4B"/>
+<label pin="14" name="VCC"/>
+</model>
+
+<model name="74HC10 Triple 3-Input NAND" category="Digital" footprint="DIP14">
+<data>LOGIC_NAND3 {r}a {1} {2} {13} {12} {7} {14} cmos=1 rin=1e9 rout=50
+LOGIC_NAND3 {r}b {3} {4} {5} {6} {7} {14} cmos=1 rin=1e9 rout=50
+LOGIC_NAND3 {r}c {9} {10} {11} {8} {7} {14} cmos=1 rin=1e9 rout=50</data>
+<label pin="1" name="1A"/>
+<label pin="2" name="1B"/>
+<label pin="3" name="2A"/>
+<label pin="4" name="2B"/>
+<label pin="5" name="2C"/>
+<label pin="6" name="2Y"/>
+<label pin="7" name="GND"/>
+<label pin="8" name="3Y"/>
+<label pin="9" name="3A"/>
+<label pin="10" name="3B"/>
+<label pin="11" name="3C"/>
+<label pin="12" name="1Y"/>
+<label pin="13" name="1C"/>
+<label pin="14" name="VCC"/>
+</model>
+
+<model name="74HC11 Triple 3-Input AND" category="Digital" footprint="DIP14">
+<data>LOGIC_AND3 {r}a {1} {2} {13} {12} {7} {14} cmos=1 rin=1e9 rout=50
+LOGIC_AND3 {r}b {3} {4} {5} {6} {7} {14} cmos=1 rin=1e9 rout=50
+LOGIC_AND3 {r}c {9} {10} {11} {8} {7} {14} cmos=1 rin=1e9 rout=50</data>
+<label pin="1" name="1A"/>
+<label pin="2" name="1B"/>
+<label pin="3" name="2A"/>
+<label pin="4" name="2B"/>
+<label pin="5" name="2C"/>
+<label pin="6" name="2Y"/>
+<label pin="7" name="GND"/>
+<label pin="8" name="3Y"/>
+<label pin="9" name="3A"/>
+<label pin="10" name="3B"/>
+<label pin="11" name="3C"/>
+<label pin="12" name="1Y"/>
+<label pin="13" name="1C"/>
+<label pin="14" name="VCC"/>
+</model>
+
+<model name="74HC14 Hex Schmitt Inverter" category="Digital" footprint="DIP14">
+<data>LOGIC_NOT {r}a {1} {2} {7} {14} cmos=1 rin=1e9 rout=50 vhyst=0.5
+LOGIC_NOT {r}b {3} {4} {7} {14} cmos=1 rin=1e9 rout=50 vhyst=0.5
+LOGIC_NOT {r}c {5} {6} {7} {14} cmos=1 rin=1e9 rout=50 vhyst=0.5
+LOGIC_NOT {r}d {9} {8} {7} {14} cmos=1 rin=1e9 rout=50 vhyst=0.5
+LOGIC_NOT {r}e {11} {10} {7} {14} cmos=1 rin=1e9 rout=50 vhyst=0.5
+LOGIC_NOT {r}f {13} {12} {7} {14} cmos=1 rin=1e9 rout=50 vhyst=0.5</data>
+<label pin="1" name="1A"/>
+<label pin="2" name="1Y"/>
+<label pin="3" name="2A"/>
+<label pin="4" name="2Y"/>
+<label pin="5" name="3A"/>
+<label pin="6" name="3Y"/>
+<label pin="7" name="GND"/>
+<label pin="8" name="4Y"/>
+<label pin="9" name="4A"/>
+<label pin="10" name="5Y"/>
+<label pin="11" name="5A"/>
+<label pin="12" name="6Y"/>
+<label pin="13" name="6A"/>
+<label pin="14" name="VCC"/>
+</model>
+
+<model name="74HC21 Dual 4-Input AND" category="Digital" footprint="DIP14">
+<data>LOGIC_AND4 {r}a {1} {2} {4} {5} {6} {7} {14} cmos=1 rin=1e9 rout=50
+LOGIC_AND4 {r}b {9} {10} {12} {13} {8} {7} {14} cmos=1 rin=1e9 rout=50</data>
+<label pin="1" name="1A"/>
+<label pin="2" name="1B"/>
+<label pin="3" name="NC"/>
+<label pin="4" name="1C"/>
+<label pin="5" name="1D"/>
+<label pin="6" name="1Y"/>
+<label pin="7" name="GND"/>
+<label pin="8" name="2Y"/>
+<label pin="9" name="2A"/>
+<label pin="10" name="2B"/>
+<label pin="11" name="NC"/>
+<label pin="12" name="2C"/>
+<label pin="13" name="2D"/>
+<label pin="14" name="VCC"/>
+</model>
+
+<model name="74HC27 Triple 3-Input NOR" category="Digital" footprint="DIP14">
+<data>LOGIC_NOR3 {r}a {1} {2} {13} {12} {7} {14} cmos=1 rin=1e9 rout=50
+LOGIC_NOR3 {r}b {3} {4} {5} {6} {7} {14} cmos=1 rin=1e9 rout=50
+LOGIC_NOR3 {r}c {9} {10} {11} {8} {7} {14} cmos=1 rin=1e9 rout=50</data>
+<label pin="1" name="1A"/>
+<label pin="2" name="1B"/>
+<label pin="3" name="2A"/>
+<label pin="4" name="2B"/>
+<label pin="5" name="2C"/>
+<label pin="6" name="2Y"/>
+<label pin="7" name="GND"/>
+<label pin="8" name="3Y"/>
+<label pin="9" name="3A"/>
+<label pin="10" name="3B"/>
+<label pin="11" name="3C"/>
+<label pin="12" name="1Y"/>
+<label pin="13" name="1C"/>
+<label pin="14" name="VCC"/>
+</model>
+
+<model name="74HC32 Quad OR" category="Digital" footprint="DIP14">
+<data>LOGIC_OR {r}a {1} {2} {3} {7} {14} cmos=1 rin=1e9 rout=50
+LOGIC_OR {r}b {4} {5} {6} {7} {14} cmos=1 rin=1e9 rout=50
+LOGIC_OR {r}c {9} {10} {8} {7} {14} cmos=1 rin=1e9 rout=50
+LOGIC_OR {r}d {12} {13} {11} {7} {14} cmos=1 rin=1e9 rout=50</data>
+<label pin="1" name="1A"/>
+<label pin="2" name="1B"/>
+<label pin="3" name="1Y"/>
+<label pin="4" name="2A"/>
+<label pin="5" name="2B"/>
+<label pin="6" name="2Y"/>
+<label pin="7" name="GND"/>
+<label pin="8" name="3Y"/>
+<label pin="9" name="3A"/>
+<label pin="10" name="3B"/>
+<label pin="11" name="4Y"/>
+<label pin="12" name="4A"/>
+<label pin="13" name="4B"/>
+<label pin="14" name="VCC"/>
+</model>
+
+<model name="74HC74 Dual D Flip-Flop" category="Digital" footprint="DIP14">
+<data>LOGIC_LS74 {r}a {4} {1} {3} {2} {5} {6} {7} {14} cmos=1 rin=1e9 rout=50
+LOGIC_LS74 {r}b {10} {13} {11} {12} {9} {8} {7} {14} cmos=1 rin=1e9 rout=50</data>
+<label pin="1" name="1/CLR"/>
+<label pin="2" name="1D"/>
+<label pin="3" name="1CLK"/>
+<label pin="4" name="1/PRE"/>
+<label pin="5" name="1Q"/>
+<label pin="6" name="1/Q"/>
+<label pin="7" name="GND"/>
+<label pin="8" name="2/Q"/>
+<label pin="9" name="2Q"/>
+<label pin="10" name="2/PRE"/>
+<label pin="11" name="2CLK"/>
+<label pin="12" name="2D"/>
+<label pin="13" name="2/CLR"/>
+<label pin="14" name="VCC"/>
+</model>
+
+<model name="74HC85 4-Bit Comparator" category="Digital" footprint="DIP16">
+<data>LOGIC_LS85 {r} {10} {12} {13} {15} {9} {11} {14} {1} {2} {3} {4} {7} {6} {5} {8} {16} cmos=1 rin=1e9 rout=50</data>
+<label pin="1" name="B3"/>
+<label pin="2" name="InA&lt;B"/>
+<label pin="3" name="InA=B"/>
+<label pin="4" name="InA&gt;B"/>
+<label pin="5" name="OutA&gt;B"/>
+<label pin="6" name="OutA=B"/>
+<label pin="7" name="OutA&lt;B"/>
+<label pin="8" name="GND"/>
+<label pin="9" name="B0"/>
+<label pin="10" name="A0"/>
+<label pin="11" name="B1"/>
+<label pin="12" name="A1"/>
+<label pin="13" name="A2"/>
+<label pin="14" name="B2"/>
+<label pin="15" name="A3"/>
+<label pin="16" name="VCC"/>
+</model>
+
+<model name="74HC86 Quad XOR" category="Digital" footprint="DIP14">
+<data>LOGIC_XOR {r}a {1} {2} {3} {7} {14} cmos=1 rin=1e9 rout=50
+LOGIC_XOR {r}b {4} {5} {6} {7} {14} cmos=1 rin=1e9 rout=50
+LOGIC_XOR {r}c {9} {10} {8} {7} {14} cmos=1 rin=1e9 rout=50
+LOGIC_XOR {r}d {12} {13} {11} {7} {14} cmos=1 rin=1e9 rout=50</data>
+<label pin="1" name="1A"/>
+<label pin="2" name="1B"/>
+<label pin="3" name="1Y"/>
+<label pin="4" name="2A"/>
+<label pin="5" name="2B"/>
+<label pin="6" name="2Y"/>
+<label pin="7" name="GND"/>
+<label pin="8" name="3Y"/>
+<label pin="9" name="3A"/>
+<label pin="10" name="3B"/>
+<label pin="11" name="4Y"/>
+<label pin="12" name="4A"/>
+<label pin="13" name="4B"/>
+<label pin="14" name="VCC"/>
+</model>
+
+<model name="74HC93 4-Bit Ripple Counter" category="Digital" footprint="DIP14">
+<data>LOGIC_LS93_STAGE {r}a {14} {2} {3} {12} {10} {5} cmos=1 rin=1e9 rout=50
+LOGIC_LS93_STAGE {r}b {1} {2} {3} {9} {10} {5} cmos=1 rin=1e9 rout=50
+LOGIC_LS93_STAGE {r}c {9} {2} {3} {8} {10} {5} cmos=1 rin=1e9 rout=50
+LOGIC_LS93_STAGE {r}d {8} {2} {3} {11} {10} {5} cmos=1 rin=1e9 rout=50</data>
+<label pin="1" name="CKB"/>
+<label pin="2" name="R0(1)"/>
+<label pin="3" name="R0(2)"/>
+<label pin="4" name="NC"/>
+<label pin="5" name="VCC"/>
+<label pin="6" name="NC"/>
+<label pin="7" name="NC"/>
+<label pin="8" name="QC"/>
+<label pin="9" name="QB"/>
+<label pin="10" name="GND"/>
+<label pin="11" name="QD"/>
+<label pin="12" name="QA"/>
+<label pin="13" name="NC"/>
+<label pin="14" name="CKA"/>
+</model>
+
+<model name="74HC138 3-to-8 Decoder" category="Digital" footprint="DIP16">
+<data>LOGIC_LS138 {r} {1} {2} {3} {6} {4} {5} {15} {14} {13} {12} {11} {10} {9} {7} {8} {16} cmos=1 rin=1e9 rout=50</data>
+<label pin="1" name="A"/>
+<label pin="2" name="B"/>
+<label pin="3" name="C"/>
+<label pin="4" name="/G2A"/>
+<label pin="5" name="/G2B"/>
+<label pin="6" name="G1"/>
+<label pin="7" name="/Y7"/>
+<label pin="8" name="GND"/>
+<label pin="9" name="/Y6"/>
+<label pin="10" name="/Y5"/>
+<label pin="11" name="/Y4"/>
+<label pin="12" name="/Y3"/>
+<label pin="13" name="/Y2"/>
+<label pin="14" name="/Y1"/>
+<label pin="15" name="/Y0"/>
+<label pin="16" name="VCC"/>
+</model>
+
+<model name="74HC151 8-to-1 Multiplexer" category="Digital" footprint="DIP16">
+<data>LOGIC_LS151 {r} {11} {10} {9} {7} {4} {3} {2} {1} {15} {14} {13} {12} {5} {6} {8} {16} cmos=1 rin=1e9 rout=50</data>
+<label pin="1" name="D3"/>
+<label pin="2" name="D2"/>
+<label pin="3" name="D1"/>
+<label pin="4" name="D0"/>
+<label pin="5" name="Y"/>
+<label pin="6" name="W"/>
+<label pin="7" name="/G"/>
+<label pin="8" name="GND"/>
+<label pin="9" name="C"/>
+<label pin="10" name="B"/>
+<label pin="11" name="A"/>
+<label pin="12" name="D7"/>
+<label pin="13" name="D6"/>
+<label pin="14" name="D5"/>
+<label pin="15" name="D4"/>
+<label pin="16" name="VCC"/>
+</model>
+
+<model name="74HC153 Dual 4-to-1 Multiplexer" category="Digital" footprint="DIP16">
+<data>LOGIC_LS153 {r} {14} {2} {1} {15} {6} {5} {4} {3} {10} {11} {12} {13} {7} {9} {8} {16} cmos=1 rin=1e9 rout=50</data>
+<label pin="1" name="1/G"/>
+<label pin="2" name="B"/>
+<label pin="3" name="1C3"/>
+<label pin="4" name="1C2"/>
+<label pin="5" name="1C1"/>
+<label pin="6" name="1C0"/>
+<label pin="7" name="1Y"/>
+<label pin="8" name="GND"/>
+<label pin="9" name="2Y"/>
+<label pin="10" name="2C0"/>
+<label pin="11" name="2C1"/>
+<label pin="12" name="2C2"/>
+<label pin="13" name="2C3"/>
+<label pin="14" name="A"/>
+<label pin="15" name="2/G"/>
+<label pin="16" name="VCC"/>
+</model>
+
+<model name="74HC157 Quad 2-to-1 Multiplexer" category="Digital" footprint="DIP16">
+<data>LOGIC_LS157 {r} {1} {15} {2} {3} {5} {6} {11} {10} {14} {13} {4} {7} {9} {12} {8} {16} cmos=1 rin=1e9 rout=50</data>
+<label pin="1" name="Select"/>
+<label pin="2" name="1A"/>
+<label pin="3" name="1B"/>
+<label pin="4" name="1Y"/>
+<label pin="5" name="2A"/>
+<label pin="6" name="2B"/>
+<label pin="7" name="2Y"/>
+<label pin="8" name="GND"/>
+<label pin="9" name="3Y"/>
+<label pin="10" name="3B"/>
+<label pin="11" name="3A"/>
+<label pin="12" name="4Y"/>
+<label pin="13" name="4B"/>
+<label pin="14" name="4A"/>
+<label pin="15" name="/G"/>
+<label pin="16" name="VCC"/>
+</model>
+
+<model name="74HC161 4-Bit Synchronous Counter" category="Digital" footprint="DIP16">
+<data>LOGIC_LS161 {r} {3} {4} {5} {6} {2} {1} {9} {7} {10} {14} {13} {12} {11} {15} {8} {16} cmos=1 rin=1e9 rout=50</data>
+<label pin="1" name="/CLR"/>
+<label pin="2" name="CLK"/>
+<label pin="3" name="A"/>
+<label pin="4" name="B"/>
+<label pin="5" name="C"/>
+<label pin="6" name="D"/>
+<label pin="7" name="ENP"/>
+<label pin="8" name="GND"/>
+<label pin="9" name="/LOAD"/>
+<label pin="10" name="ENT"/>
+<label pin="11" name="QD"/>
+<label pin="12" name="QC"/>
+<label pin="13" name="QB"/>
+<label pin="14" name="QA"/>
+<label pin="15" name="RCO"/>
+<label pin="16" name="VCC"/>
+</model>
+
+<model name="74HC192 Up/Down BCD Counter" category="Digital" footprint="DIP16">
+<data>LOGIC_LS192 {r} {15} {1} {10} {9} {5} {4} {14} {11} {3} {2} {6} {7} {12} {13} {8} {16} cmos=1 rin=1e9 rout=50</data>
+<label pin="1" name="B"/>
+<label pin="2" name="QB"/>
+<label pin="3" name="QA"/>
+<label pin="4" name="DOWN"/>
+<label pin="5" name="UP"/>
+<label pin="6" name="QC"/>
+<label pin="7" name="QD"/>
+<label pin="8" name="GND"/>
+<label pin="9" name="D"/>
+<label pin="10" name="C"/>
+<label pin="11" name="/LOAD"/>
+<label pin="12" name="/CO"/>
+<label pin="13" name="/BO"/>
+<label pin="14" name="CLR"/>
+<label pin="15" name="A"/>
+<label pin="16" name="VCC"/>
+</model>
+
+<model name="74HC193 Up/Down Binary Counter" category="Digital" footprint="DIP16">
+<data>LOGIC_LS193 {r} {15} {1} {10} {9} {5} {4} {14} {11} {3} {2} {6} {7} {12} {13} {8} {16} cmos=1 rin=1e9 rout=50</data>
+<label pin="1" name="B"/>
+<label pin="2" name="QB"/>
+<label pin="3" name="QA"/>
+<label pin="4" name="DOWN"/>
+<label pin="5" name="UP"/>
+<label pin="6" name="QC"/>
+<label pin="7" name="QD"/>
+<label pin="8" name="GND"/>
+<label pin="9" name="D"/>
+<label pin="10" name="C"/>
+<label pin="11" name="/LOAD"/>
+<label pin="12" name="/CO"/>
+<label pin="13" name="/BO"/>
+<label pin="14" name="CLR"/>
+<label pin="15" name="A"/>
+<label pin="16" name="VCC"/>
+</model>
+
+<model name="74HC283 4-Bit Full Adder" category="Digital" footprint="DIP16">
+<data>LOGIC_ADDER4 {r} {5} {3} {14} {12} {6} {2} {15} {11} {7} {4} {1} {13} {10} {9} {8} {16} cmos=1 rin=1e9 rout=50</data>
 <label pin="1" name="S2"/>
 <label pin="2" name="B2"/>
 <label pin="3" name="A2"/>

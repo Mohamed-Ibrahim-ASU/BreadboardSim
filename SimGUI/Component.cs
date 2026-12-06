@@ -176,6 +176,38 @@ namespace SimGUI
         }
 
         protected Point moveOrigin;
+
+        internal Component CreatePlacementCopy()
+        {
+            var data = new ComponentData(ComponentType, ComponentValue.Val, ComponentType, ComponentModel);
+            Component copy = CreateComponent(ParentCircuit, ComponentPosition, data);
+            var parameters = SaveParameters();
+            if (copy is LeadedComponent)
+            {
+                parameters.Remove("endX");
+                parameters.Remove("endY");
+                parameters["length"] = "0";
+                parameters["orientation"] = "horiz";
+            }
+            else
+            {
+                copy.SetAngle(Angle);
+            }
+
+            copy.LoadParameters(parameters);
+            return copy;
+        }
+
+        internal void MoveTo(Point position)
+        {
+            if (this is LeadedComponent leaded)
+                leaded.EndPoint += position - ComponentPosition;
+
+            ComponentPosition = position;
+            Canvas.SetLeft(this, position.X);
+            Canvas.SetTop(this, position.Y);
+        }
+
         public void Component_MouseMove(object sender, MouseEventArgs e)
         {
             if (e.LeftButton == MouseButtonState.Pressed)
@@ -187,22 +219,7 @@ namespace SimGUI
                         Point newPosition = new Point(e.GetPosition(this).X - moveOrigin.X, e.GetPosition(this).Y - moveOrigin.Y);
                         newPosition = RenderTransform.Transform(newPosition);
                         newPosition = new Point(newPosition.X + ComponentPosition.X, newPosition.Y + ComponentPosition.Y);
-                        Point snappedPosition = Util.snap(newPosition, Constants.ScaleFactor);
-    
-                        // 1. Calculate the exact delta (distance moved)
-                        double deltaX = snappedPosition.X - ComponentPosition.X;
-                        double deltaY = snappedPosition.Y - ComponentPosition.Y;
-    
-                        // 2. Update the primary position
-                        ComponentPosition = snappedPosition;
-                        Canvas.SetLeft(this, ComponentPosition.X);
-                        Canvas.SetTop(this, ComponentPosition.Y);
-    
-                        // 3. If it's a leaded component, shift the EndPoint by the same delta!
-                        if (this is LeadedComponent lc)
-                        {
-                            lc.EndPoint = new Point(lc.EndPoint.X + deltaX, lc.EndPoint.Y + deltaY);
-                        }
+                        MoveTo(Util.snap(newPosition, Constants.ScaleFactor));
                     }
                 }
             }

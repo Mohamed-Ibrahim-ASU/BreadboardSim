@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:this="clr-namespace:SimGUI"
         Icon="res/app.ico"
-        Title="Breadboard Simulator" Height="600" Width="1000" Closing="Window_Closing" KeyDown="Window_KeyDown"    ContentRendered="Window_ContentRendered">
+        Title="Breadboard Simulator" Height="600" Width="1000" Closing="Window_Closing" PreviewKeyDown="Window_PreviewKeyDown" KeyDown="Window_KeyDown"    ContentRendered="Window_ContentRendered">
     <Window.CommandBindings>
         <CommandBinding Command="ApplicationCommands.New" Executed="NewFile_Executed"/>
         <CommandBinding Command="ApplicationCommands.Open" Executed="Open_Executed"/>
@@ -136,27 +136,61 @@
                 <RowDefinition Height="91*"/>
                 <RowDefinition Height="30"/>
             </Grid.RowDefinitions>
-            <TreeView x:Name="DevicePicker" Grid.Row="0" Grid.Column="0" SelectedItemChanged="DevicePicker_SelectedItemChanged" Grid.RowSpan="2" Margin="0,-5,0,5">
-                <TreeViewItem x:Name="Devices_Resistors" Header="Resistors"/>
-                <TreeViewItem x:Name="Devices_Capacitors" Header="Capacitors"/>
-                <TreeViewItem x:Name="Devices_ElectroCapacitors" Header="Electrolytic Capacitors"/>
+            <DockPanel Grid.RowSpan="2" Margin="0,-5,0,5">
+                <Grid DockPanel.Dock="Top" Margin="0,2,0,4">
+                    <TextBox x:Name="ComponentSearch" Padding="3,2"
+                             AutomationProperties.Name="Search components" ToolTip="Search components (Ctrl+F)"
+                             TextChanged="ComponentSearch_TextChanged"/>
+                    <TextBlock Text="Search components" Margin="5,0" VerticalAlign
+                               
+                               
+                               ment="Center"
+                               Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" IsHitTestVisible="False">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+                                            <Condition Binding="{Binding Text, ElementName=ComponentSearch}" Value=""/>
+                                            <Condition Binding="{Binding IsKeyboardFocused, ElementName=ComponentSearch}" Value="False"/>
+                                        </MultiDataTrigger.Conditions>
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </MultiDataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+                <Grid>
+                    <TreeView x:Name="DevicePicker" SelectedItemChanged="DevicePicker_SelectedItemChanged"
+                              PreviewMouseLeftButtonUp="DevicePicker_PreviewMouseLeftButtonUp">
+                        <TreeViewItem x:Name="Devices_Resistors" Header="Resistors"/>
+                        <TreeViewItem x:Name="Devices_Capacitors" Header="Capacitors"/>
+                        <TreeViewItem x:Name="Devices_ElectroCapacitors" Header="Electrolytic Capacitors"/>
                 
-                <TreeViewItem x:Name="Devices_Input" Header="Input Devices"/>
-                <Separator/>
-                <TreeViewItem x:Name="Devices_Diodes" Header="Diodes"/>
-                <TreeViewItem x:Name="Devices_ZenerDiodes" Header="Zener Diodes"/>
-                <TreeViewItem x:Name="Devices_NPN" Header="NPN Transistors"/>
-                <TreeViewItem x:Name="Devices_PNP" Header="PNP Transistors"/>
-                <TreeViewItem x:Name="Devices_NMOS" Header="N-channel MOSFETs"/>
-                <TreeViewItem x:Name="Devices_DigitalIC" Header="Digital ICs"/>
-                <TreeViewItem x:Name="Devices_AnalogIC" Header="Analog ICs"/>
-                <Separator/>
+                        <TreeViewItem x:Name="Devices_Input" Header="Input Devices"/>
+                        <Separator/>
+                        <TreeViewItem x:Name="Devices_Diodes" Header="Diodes"/>
+                        <TreeViewItem x:Name="Devices_ZenerDiodes" Header="Zener Diodes"/>
+                        <TreeViewItem x:Name="Devices_NPN" Header="NPN Transistors"/>
+                        <TreeViewItem x:Name="Devices_PNP" Header="PNP Transistors"/>
+                        <TreeViewItem x:Name="Devices_NMOS" Header="N-channel MOSFETs"/>
+                        <TreeViewItem x:Name="Devices_DigitalIC" Header="Digital ICs"/>
+                        <TreeViewItem x:Name="Devices_AnalogIC" Header="Analog ICs"/>
+                        <Separator/>
 
-                <TreeViewItem x:Name="Devices_Output" Header="Output Devices"/>
+                        <TreeViewItem x:Name="Devices_Output" Header="Output Devices"/>
 
-            </TreeView>
+                    </TreeView>
+                    <ListBox x:Name="ComponentMatches" Visibility="Collapsed"
+                             PreviewMouseLeftButtonUp="ComponentMatches_PreviewMouseLeftButtonUp"
+                             AutomationProperties.Name="Matching components"/>
+                </Grid>
+            </DockPanel>
             <ScrollViewer ScrollViewer.HorizontalScrollBarVisibility="Auto" x:Name="CScroll" Grid.Row="0" Grid.Column="1" Grid.RowSpan="2">
-                <Canvas x:Name="DrawArea" Background="LightYellow" Height="2000" Width="2000" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Canvas x:Name="DrawArea" Background="LightYellow" Height="2000" Width="2000" HorizontalAlignment="Center" VerticalAlignment="Center"
+                        Focusable="True" PreviewMouseDown="DrawArea_CloneMouseButton" PreviewMouseUp="DrawArea_CloneMouseButton">
                     
                 </Canvas>
 

@@ -167,7 +167,24 @@ namespace SimGUI
             }
             else if (ParentCircuit.ParentWindow.SelectedTool == "COMPONENT")
             {
-                if (StartedLeadedComponent)
+                if (ParentCircuit.ParentWindow.ClonePreview is Component copy)
+                {
+                    Point hole = GetHoleCoord(e.GetPosition(this));
+                    if (BreadBoardHolePositions.Contains(hole))
+                    {
+                        copy.MoveTo(GetAbsolutePosition(hole));
+                        if (ValidateComponentPlacement(copy))
+                        {
+                            ParentCircuit.ParentWindow.CancelClonePlacement();
+                            copy.Opacity = 1;
+                            copy.IsHitTestVisible = true;
+                            Canvas.SetZIndex(copy, 0);
+                            AddPlacedComponent(copy);
+                        }
+                        acted = true;
+                    }
+                }
+                else if (StartedLeadedComponent)
                 {
                     Point actualCoord = GetHoleCoord(e.GetPosition(this), true);
                     if (BreadBoardHolePositions.Contains(actualCoord))
@@ -193,35 +210,41 @@ namespace SimGUI
                 }
                 else
                 {
-                    ComponentData selectedComponentType = ParentCircuit.ParentWindow.GetSelectedComponent();
-                    if (selectedComponentType != null)
+                    var window = ParentCircuit.ParentWindow;
+                    ComponentData selectedComponentType = window.GetSelectedComponent();
+                    LeadedComponent leadedCopy = window.PendingLeadedClone;
+                    if (leadedCopy != null || selectedComponentType != null)
                     {
                         // Forgiving Start Point
                         Point actualCoord = GetHoleCoord(e.GetPosition(this), true);
                         if (BreadBoardHolePositions.Contains(actualCoord))
                         {
-                            Component newComponent = Component.CreateComponent(ParentCircuit, GetAbsolutePosition(actualCoord), selectedComponentType);
+                            Point origin = GetAbsolutePosition(actualCoord);
+                            Component newComponent = leadedCopy ??
+                                Component.CreateComponent(ParentCircuit, origin, selectedComponentType);
                             if (newComponent != null)
                             {
-                                if (newComponent is DipSwitch dipSwitch && !dipSwitch.HasValidPlacement())
+                                if (!ValidateComponentPlacement(newComponent))
                                 {
-                                    MessageBox.Show("Place the DIP switch so both rows of pins sit in holes on opposite sides of the center gap.",
-                                        "DIP Switch Placement", MessageBoxButton.OK, MessageBoxImage.Information);
                                     e.Handled = true;
                                     return;
                                 }
 
-                                if (newComponent is LeadedComponent)
+                                if (newComponent is LeadedComponent leaded)
                                 {
-                                    ComponentPointA = GetAbsolutePosition(actualCoord);
+                                    if (leadedCopy != null)
+                                    {
+                                        leaded.MoveTo(origin);
+                                        window.CancelClonePlacement();
+                                    }
+                                    ComponentPointA = origin;
                                     StartedLeadedComponent = true;
-                                    NewLeadedComponent = (LeadedComponent)newComponent;
+                                    NewLeadedComponent = leaded;
                                     NewLeadedComponent.MakeTemporary();
+                                    ParentCircuit.AddComponent(newComponent);
+                                    ParentCircuit.UpdateNetConnectivity();
                                 }
-                                else ParentCircuit.AddUndoAction(new AddAction(newComponent, ParentCircuit));
-                                
-                                ParentCircuit.AddComponent(newComponent);
-                                ParentCircuit.UpdateNetConnectivity();
+                                else AddPlacedComponent(newComponent);
                                 acted = true;
                             }
                         }
@@ -232,6 +255,23 @@ namespace SimGUI
             
             if (acted) e.Handled = true;
         } 
+
+        private static bool ValidateComponentPlacement(Component component)
+        {
+            if (!(component is DipSwitch dipSwitch) || dipSwitch.HasValidPlacement())
+                return true;
+
+            MessageBox.Show("Place the DIP switch so both rows of pins sit in holes on opposite sides of the center gap.",
+                "DIP Switch Placement", MessageBoxButton.OK, MessageBoxImage.Information);
+            return false;
+        }
+
+        private void AddPlacedComponent(Component component)
+        {
+            ParentCircuit.AddUndoAction(new AddAction(component, ParentCircuit));
+            ParentCircuit.AddComponent(component);
+            ParentCircuit.UpdateNetConnectivity();
+        }
 
         private Point GetAbsolutePosition(Point hole)
         {

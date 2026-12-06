@@ -221,6 +221,7 @@ namespace SimGUI
         //Removes any unfinished 'temporary' components or wires
         public void PurgeUnfinished()
         {
+            ParentWindow.CancelClonePlacement();
             
             List<Wire> wiresToDelete = new List<Wire>();
             /*

@@ -27,7 +27,7 @@ int LogicGate::GetNumberOfPins() {
 void LogicGate::SetParameters(ParameterSet params) {
 	TTL = params.getDouble("ttl", TTL) != 0;
 	CMOS = params.getDouble("cmos", CMOS) != 0;
-	if (TTL && SampleTime < 0 && ThisGate.numberOfStateVars == 2)
+	if ((TTL || CMOS) && SampleTime < 0 && ThisGate.numberOfStateVars == 2)
 		StateVars[1] = -1; // Seed edge detectors from the operating point.
 	InputThreshold = params.getDouble("vth", InputThreshold);
 	Hysteresis = params.getDouble("vhyst", Hysteresis);
@@ -131,7 +131,7 @@ double LogicGate::DCFunction(DCSolver *solver, int f) {
 	(*ThisGate.function)(InputStates, OutputStates, StateVars, false);
 
 	if (f < ThisGate.numberOfInputs) { //Input eqns
-		return solver->GetPinCurrent(this, f) - (1/InputResistance * solver->GetNetVoltage(PinConnections[f]) - solver->GetNetVoltage(PinConnections[groundPin]));
+		return solver->GetPinCurrent(this, f) - (solver->GetNetVoltage(PinConnections[f]) - solver->GetNetVoltage(PinConnections[groundPin])) / InputResistance;
 	}
 	else if (f < groundPin) { //Output eqns
 		if (OutputStates[f - ThisGate.numberOfInputs])
@@ -256,7 +256,7 @@ double LogicGate::TransientFunction(TransientSolver *solver, int f) {
 	(*ThisGate.function)(InputStates, OutputStates, StateVars, false);
 
 	if (f < ThisGate.numberOfInputs) { //Input eqns
-		return solver->GetPinCurrent(this, f) - (1/InputResistance * solver->GetNetVoltage(PinConnections[f]) - solver->GetNetVoltage(PinConnections[groundPin]));
+		return solver->GetPinCurrent(this, f) - (solver->GetNetVoltage(PinConnections[f]) - solver->GetNetVoltage(PinConnections[groundPin])) / InputResistance;
 	}
 	else if (f < groundPin) { //Output eqns
 		if (OutputStates[f - ThisGate.numberOfInputs])
@@ -429,7 +429,7 @@ void LogicFunctions::BRCOUNTER(bool *inputs, bool *outputs, int* stateVars, bool
 		if (inputs[1]) {
 			stateVars[0] = 0;
 		}
-		else if (inputs[0] && !stateVars[1]){
+		else if (!inputs[0] && stateVars[1] == 1){
 			stateVars[0] = (stateVars[0] + 1) % 128;
 		}
 		stateVars[1] = inputs[0];
