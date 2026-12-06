@@ -22,6 +22,11 @@ namespace SimGUI
         private const double RClosed = 1e-3;
         private const double ROpen = 1e12;
 
+        internal static double ContactResistance(bool isClosed)
+        {
+            return isClosed ? RClosed : ROpen;
+        }
+
         public Switch(Circuit parent, Point origin, bool isSPDT) : base(parent, origin)
         {
             ID = parent.GetNextComponentName("SW");
@@ -64,14 +69,7 @@ namespace SimGUI
             }
             else
             {
-                if (IsClosed)
-                {
-                    ParentCircuit.ParentWindow.CurrentSimulator.SendChangeMessage("CHANGE " + ID + ".1 res=" + RClosed);
-                }
-                else
-                {
-                    ParentCircuit.ParentWindow.CurrentSimulator.SendChangeMessage("CHANGE " + ID + ".1 res=" + ROpen);
-                }
+                ParentCircuit.ParentWindow.CurrentSimulator.SendChangeMessage("CHANGE " + ID + ".1 res=" + ContactResistance(IsClosed));
                 foreach (Path p in Children.OfType<Path>())
                 {
                     if (p.Name == "button")

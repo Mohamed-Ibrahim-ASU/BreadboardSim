@@ -26,6 +26,7 @@ private:
 	double SaturationCurrent = 1e-14; //Saturation current
 	double IdealityFactor = 1; //Ideality factor (1 for an ideal diode) 
 	double SeriesResistance = 0; //Series resistance
+	double PhotoConductance = 0; //Illumination-dependent reverse conductance
 	
 	// --- Zener Breakdown Parameters ---
 	double BreakdownVoltage = 0; // Bv (0 means standard diode, no breakdown)

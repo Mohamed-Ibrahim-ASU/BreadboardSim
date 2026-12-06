@@ -11,14 +11,36 @@ RES {r}.R1 {3} {8} res=1e-5
 </data>
 <label pin="1" name="Segment g"/>
 <label pin="2" name="Segment f"/>
-<label pin="3" name="Ground"/>
+<label pin="3" name="Common cathode"/>
 <label pin="4" name="Segment a"/>
 <label pin="5" name="Segment b"/>
 <label pin="6" name="Segment e"/>
 <label pin="7" name="Segment d"/>
-<label pin="8" name="Ground"/>
+<label pin="8" name="Common cathode"/>
 <label pin="9" name="Segment c"/>
 <label pin="10" name="No Connect"/>
 
+</model>
+
+<model name="Red 7-Segment Display (Common Anode)" footprint="7segment" colour="#FF0000">
+<data>DIODE {r}a {3} {4} is=1e-12 n=3 rser=9
+DIODE {r}b {3} {5} is=1e-12 n=3 rser=9
+DIODE {r}c {8} {9} is=1e-12 n=3 rser=9
+DIODE {r}d {8} {7} is=1e-12 n=3 rser=9
+DIODE {r}e {8} {6} is=1e-12 n=3 rser=9
+DIODE {r}f {3} {2} is=1e-12 n=3 rser=9
+DIODE {r}g {3} {1} is=1e-12 n=3 rser=9
+RES {r}.R1 {3} {8} res=1e-5
+</data>
+<label pin="1" name="Segment g"/>
+<label pin="2" name="Segment f"/>
+<label pin="3" name="Common anode"/>
+<label pin="4" name="Segment a"/>
+<label pin="5" name="Segment b"/>
+<label pin="6" name="Segment e"/>
+<label pin="7" name="Segment d"/>
+<label pin="8" name="Common anode"/>
+<label pin="9" name="Segment c"/>
+<label pin="10" name="No Connect"/>
 </model>
 </models>

@@ -69,9 +69,11 @@
       <DependentUpon>ComponentProperties.xaml</DependentUpon>
     </Compile>
     <Compile Include="Components\Diode.cs" />
+    <Compile Include="Components\DipSwitch.cs" />
     <Compile Include="Components\7Segment.cs" />
     <Compile Include="Components\LDR.cs" />
     <Compile Include="Components\LED.cs" />
+    <Compile Include="Components\Photodiode.cs" />
     <Compile Include="Components\MeasurementProbe.cs" />
     <Compile Include="Components\Potentiometer.cs" />
     <Compile Include="Components\Capacitor.cs" />
@@ -83,6 +85,7 @@
     <Compile Include="Components\IVProbe.cs" />
     <Compile Include="Components\Resistor.cs" />
     <Compile Include="Components\Switch.cs" />
+    <Compile Include="Components\Solenoid.cs" />
     <Compile Include="Components\Transistor.cs" />
     <Compile Include="Components\ZenerDiode.cs" />
     <Compile Include="TraceDisplay.cs" />

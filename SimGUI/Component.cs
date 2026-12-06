@@ -650,6 +650,9 @@ namespace SimGUI
                 case "Push Switch":
                     newComponent = new Switch(parent, origin, false);
                     break;
+                case "DIP Switch":
+                    newComponent = new DipSwitch(parent, origin);
+                    break;
                 case "Integrated Circuit":
                     newComponent = new IntegratedCircuit(parent, origin, data.ComponentModel);
                     break;
@@ -664,6 +667,9 @@ namespace SimGUI
                     break;
                 case "LDR":
                     newComponent = new LDR(parent, origin);
+                    break;
+                case "IR Photodiode":
+                    newComponent = new Photodiode(parent, origin);
                     break;
                 case "Diode":
                     newComponent = new Diode(parent, origin, data.ComponentModel);
@@ -682,6 +688,9 @@ namespace SimGUI
                     break;
                 case "7-Segment Display":
                     newComponent = new SevenSegment(parent, origin, data.ComponentModel);
+                    break;
+                case "5V Solenoid":
+                    newComponent = new Solenoid(parent, origin);
                     break;
                 case "Probe":
                     newComponent = new Probe(parent, origin);

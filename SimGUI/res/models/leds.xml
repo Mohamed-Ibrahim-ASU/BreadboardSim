@@ -16,4 +16,8 @@
 <data>DIODE {r} {1} {2} is=25e-14 n=5 rser=14</data>
 </model>
 
+<model name="Infrared" footprint="led" colour="#70506F">
+<data>DIODE {r} {1} {2} is=2e-13 n=2 rser=5</data>
+</model>
+
 </models>

@@ -63,6 +63,19 @@ private:
 	double Hysteresis = 0.1; //Input hysteresis
 	double InputResistance = 1e6; //input resistance
 	double OutputResistance = 20; //Output resistance
+
+	bool TTL = false;
+	bool CMOS = false;
+	int OpenCollectorMask = 0;
+	double HighResistance = 20;
+	double HighDrop = 0;
+	double SampleTime = -1;
+	bool Powered = false;
+
+	template<class ReadVoltage> void ReadFamilyInputs(ReadVoltage voltage);
+	template<class Solver> double FamilyFunction(Solver *solver, int f);
+	double FamilyDerivative(int f, VariableIdentifier var);
+	void GetOutputDrive(int f, int &reference, double &offset, double &resistance);
 };
 
 namespace LogicFunctions {

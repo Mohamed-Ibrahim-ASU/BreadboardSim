@@ -225,6 +225,26 @@
 <path name="LEDBody" fillcolour="Transparent" linecolour="Transparent" >M 1.2, 0.4 A 0.8, 0.8 0 1 1 1.2, -0.4</path>
 
 </footprint>
+<footprint name="ir_photodiode">
+<pin number="1" x="0" y="0"/>
+<pin number="2" x="1" y="0"/>
+<path name="pin1" fillcolour="Silver" linecolour="Gray">M -0.14,-0.16 H 0.14 V 0.16 H -0.14 Z</path>
+<path name="pin2" fillcolour="Silver" linecolour="Gray">M 0.86,-0.16 H 1.14 V 0.16 H 0.86 Z</path>
+<path fillcolour="#25242C" linecolour="#121218" thickness="0.06">M 1.2,0.43 A 0.82,0.82 0 1 1 1.2,-0.43 Z</path>
+<path linecolour="#55515D" thickness="0.075">M 0.04,-0.36 A 0.57,0.57 0 0 1 0.58,-0.58</path>
+</footprint>
+<footprint name="solenoid_5v">
+<pin number="1" x="0" y="0"/>
+<pin number="2" x="3" y="0"/>
+<path name="pin1" fillcolour="Silver">M -0.16,-0.14 H 0.38 V 0.14 H -0.16 Z</path>
+<path name="pin2" fillcolour="Silver">M 2.62,-0.14 H 3.16 V 0.14 H 2.62 Z</path>
+<path name="steelFrame" fillcolour="#8E969E">M 0.28,-0.70 H 0.86 V -0.48 H 0.55 V 0.54 H 2.45 V -0.48 H 2.14 V -0.70 H 2.72 V 0.79 H 0.28 Z</path>
+<path name="plunger" fillcolour="#C8D0D8">M 1.18,-1.62 H 1.82 V -1.38 H 1.67 V -0.57 H 1.33 V -1.38 H 1.18 Z</path>
+<path name="plungerBand" fillcolour="#76818C">M 1.18,-1.62 H 1.82 V -1.52 H 1.18 Z M 1.33,-1.04 H 1.67 V -0.93 H 1.33 Z</path>
+<path name="plungerGuide" fillcolour="#A9B2BB">M 1.10,-0.80 H 1.90 V -0.48 H 1.10 Z</path>
+<path name="coilBody" fillcolour="#2F3E4E">M 0.55,-0.50 H 2.45 V 0.54 H 0.55 Z</path>
+<text name="coilState" size="0.43" font="Segoe UI" colour="Gainsboro">CLOSED</text>
+</footprint>
 <footprint name="7segment">
 <pin  number="1" x="0" y="0"/>
 <pin  number="2" x="1" y="0"/>
@@ -350,6 +370,8 @@
     <path name="icon_sine" linecolour="#FF00E5FF" thickness="0.035">M -0.5,1.75 Q -0.375,1.55 -0.25,1.75 T 0,1.75</path>
     <path name="icon_square" linecolour="#FF00E5FF" thickness="0.035">M -0.5,1.85 L -0.5,1.6 L -0.25,1.6 L -0.25,1.85 L 0,1.85</path>
     <path name="icon_triangle" linecolour="#FF00E5FF" thickness="0.035">M -0.5,1.85 L -0.25,1.55 L 0,1.85</path>
+    <path name="icon_ramp" linecolour="#FF00E5FF" thickness="0.035">M -0.5,1.85 L 0,1.55</path>
+    <path name="icon_staircase" linecolour="#FF00E5FF" thickness="0.035">M -0.5,1.85 L -0.5,1.75 L -0.35,1.75 L -0.35,1.65 L -0.2,1.65 L -0.2,1.55 L 0,1.55</path>
     
     <path name="icon_dc1" linecolour="#FF00E5FF" thickness="0.035">M -0.5,1.65 L 0,1.65</path>
     <path name="icon_dc2" linecolour="#FF00E5FF" thickness="0.035">M -0.5,1.8 L -0.3,1.8 M -0.1,1.8 L 0.1,1.8</path>

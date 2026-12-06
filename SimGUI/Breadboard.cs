@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -10,6 +11,7 @@ namespace SimGUI
 {
     public class Breadboard : Canvas
     {
+        internal const string InvalidNetPrefix = "_invalid_";
         private static List<Point> BreadBoardHolePositions;
         private static Dictionary<Point, string> BreadBoardNets;
         
@@ -201,6 +203,14 @@ namespace SimGUI
                             Component newComponent = Component.CreateComponent(ParentCircuit, GetAbsolutePosition(actualCoord), selectedComponentType);
                             if (newComponent != null)
                             {
+                                if (newComponent is DipSwitch dipSwitch && !dipSwitch.HasValidPlacement())
+                                {
+                                    MessageBox.Show("Place the DIP switch so both rows of pins sit in holes on opposite sides of the center gap.",
+                                        "DIP Switch Placement", MessageBoxButton.OK, MessageBoxImage.Information);
+                                    e.Handled = true;
+                                    return;
+                                }
+
                                 if (newComponent is LeadedComponent)
                                 {
                                     ComponentPointA = GetAbsolutePosition(actualCoord);
@@ -245,7 +255,9 @@ namespace SimGUI
         {
             Point holeCoord = GetHoleCoord(positionRelToBreadboard);
             if (BreadBoardNets.ContainsKey(holeCoord)) return BreadBoardNets[holeCoord].Replace("%B", breadBoardReference);
-            return "_invalid_" + breadBoardReference + "," + holeCoord.X + "," + holeCoord.Y;
+            // Net names must fit in a single field in the backend's comma-separated VARS header.
+            return string.Format(CultureInfo.InvariantCulture, "{0}{1}_{2}_{3}", InvalidNetPrefix,
+                breadBoardReference, holeCoord.X, holeCoord.Y);
         }
 
         public static Point GetPositionOnBreadboard(Point absPosition, ref int breadboardId)
