@@ -26,6 +26,7 @@ class TransientSolver
 public:
 	TransientSolver();
 	TransientSolver(DCSolver init);
+	~TransientSolver();
 
 	//Add components and nets to be included in the solver
 	void AddComponent(Component *c);
@@ -71,6 +72,15 @@ public:
 	void SetNetVoltageGuess(Net *net, double vale);
 
 private:
+	void CacheVariableIndices();
+	void ClearVariableIndices();
+	void BuildTickTopology(int n);
+	std::vector<VariableIdentifier> varDataFlat;
+	std::vector<std::size_t> rowColumnOffsets;
+	std::vector<int> derivativeColumns;
+	std::vector<double> matrixStorage;
+	std::vector<double *> matrixRows;
+
 	int nextFreeVariable = 0;
 	double nextTimestep = 0;
 	int currentTick = 0;

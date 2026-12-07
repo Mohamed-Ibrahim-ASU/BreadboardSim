@@ -45,29 +45,39 @@ namespace Math {
 	
 	//See report section 2.4.1.4
 	void gaussianElimination(int n, double **m) {
-		//One for each row: a list of non-zeros for each row
+		std::vector<int> pivotNonZeroCols;
+		pivotNonZeroCols.reserve(n + 1);
 
 		for (int r = 0; r < n; r++) {
-			int i_max = argmax2<int, double>([&](int x) -> double {return std::abs(m[x][r]); }, r, n - 1, 1);
+			int i_max = argmax2<int, double>([&](int x) -> double { return std::abs(m[x][r]); }, r, n - 1, 1);
 			if (m[i_max][r] == 0)
 				throw new std::runtime_error("Matrix is singular");
 
-			//Swap rows
-			double *tmpRow;
-			tmpRow = m[r];
+			// Swap rows
+			double *tmpRow = m[r];
 			m[r] = m[i_max];
 			m[i_max] = tmpRow;
 
-			for (int i = r + 1; i < n; i++) {
-				if (m[i][r] != 0) {
-					for (int j = r + 1; j < n + 1; j++) {
-						if (m[r][j] != 0) {
-							m[i][j] -= m[r][j] * (m[i][r] / m[r][r]);
-						}
-					}
-					m[i][r] = 0;
-				}
+			const double pivot = m[r][r];
+			const double *pivotRow = m[r];
 
+			// Collect the nonzero columns once for all affected rows.
+			pivotNonZeroCols.clear();
+			for (int j = r + 1; j < n + 1; j++) {
+				if (pivotRow[j] != 0.0) {
+					pivotNonZeroCols.push_back(j);
+				}
+			}
+
+			for (int i = r + 1; i < n; i++) {
+				double *row = m[i];
+				if (row[r] != 0.0) {
+					const double factor = row[r] / pivot;
+					for (int j : pivotNonZeroCols) {
+						row[j] -= pivotRow[j] * factor;
+					}
+					row[r] = 0.0;
+				}
 			}
 		}
 	}

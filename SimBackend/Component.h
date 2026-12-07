@@ -3,6 +3,7 @@
 #include <string>
 #include <map>
 class ParameterSet;
+class TransientSolver;
 struct VariableIdentifier;
 #include "Net.h"
 #include "ParameterSet.h"
@@ -60,5 +61,10 @@ public:
 	Initialise component parameters from a parameter set
 	*/
 	virtual void SetParameters(ParameterSet params);
+
+private:
+	friend class TransientSolver;
+	const TransientSolver *TransientOwner = nullptr;
+	int TransientVarIndex = -1;
 };
 

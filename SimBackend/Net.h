@@ -53,5 +53,10 @@ public:
    double TransientDerivative(TransientSolver *solver, VariableIdentifier var);
 
    VariableIdentifier GetNetVariableIdentifier();
+
+private:
+	friend class TransientSolver;
+	const TransientSolver *TransientOwner = nullptr;
+	int TransientVarIndex = -1;
 };
 
