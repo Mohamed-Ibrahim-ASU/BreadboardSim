@@ -49,3 +49,19 @@ private:
 	double lastT = 0;
 	double usingBE = false;
 };
+
+class Inductor : public Component
+{
+public:
+	std::string GetComponentType() override;
+	int GetNumberOfPins() override;
+	double DCFunction(DCSolver *solver, int f) override;
+	double TransientFunction(TransientSolver *solver, int f) override;
+	double DCDerivative(DCSolver *solver, int f, VariableIdentifier var) override;
+	double TransientDerivative(TransientSolver *solver, int f, VariableIdentifier var) override;
+	void SetParameters(ParameterSet params) override;
+
+private:
+	double Inductance = 1e-3;
+	double SeriesResistance = 1e-3;
+};

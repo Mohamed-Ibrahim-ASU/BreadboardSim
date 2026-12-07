@@ -38,6 +38,9 @@ void Circuit::ReadNetlist(std::string data)
 			else if (parts[0] == "CAP") {
 				AddComponent(parts, new Capacitor());
 			}
+			else if (parts[0] == "IND") {
+				AddComponent(parts, new Inductor());
+			}
 			else if (parts[0] == "DIODE") {
 				AddComponent(parts, new Diode());
 			}

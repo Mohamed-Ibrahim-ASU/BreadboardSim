@@ -180,6 +180,7 @@ namespace SimGUI
 
             PopulateMenu(Devices_Resistors, Constants.E6, 0, 7, "Ω Resistor", "Resistor");
             PopulateMenu(Devices_Capacitors, Constants.E3, -10, -7, "F Capacitor", "Capacitor");
+            PopulateMenu(Devices_Inductors, Constants.E3, -6, -2, "H Inductor", "Inductor");
             PopulateMenu(Devices_ElectroCapacitors, Constants.E3, -6, -3, "F Capacitor", "Electrolytic Capacitor");
 
             PopulateDigitalICs();

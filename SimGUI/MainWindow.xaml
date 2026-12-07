@@ -141,10 +141,7 @@
                     <TextBox x:Name="ComponentSearch" Padding="3,2"
                              AutomationProperties.Name="Search components" ToolTip="Search components (Ctrl+F)"
                              TextChanged="ComponentSearch_TextChanged"/>
-                    <TextBlock Text="Search components" Margin="5,0" VerticalAlign
-                               
-                               
-                               ment="Center"
+                    <TextBlock Text="Search components" Margin="5,0" VerticalAlignment="Center"
                                Foreground="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}" IsHitTestVisible="False">
                         <TextBlock.Style>
                             <Style TargetType="TextBlock">
@@ -167,6 +164,7 @@
                               PreviewMouseLeftButtonUp="DevicePicker_PreviewMouseLeftButtonUp">
                         <TreeViewItem x:Name="Devices_Resistors" Header="Resistors"/>
                         <TreeViewItem x:Name="Devices_Capacitors" Header="Capacitors"/>
+                        <TreeViewItem x:Name="Devices_Inductors" Header="Inductors"/>
                         <TreeViewItem x:Name="Devices_ElectroCapacitors" Header="Electrolytic Capacitors"/>
                 
                         <TreeViewItem x:Name="Devices_Input" Header="Input Devices"/>

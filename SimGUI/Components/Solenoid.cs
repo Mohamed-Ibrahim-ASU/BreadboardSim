@@ -24,7 +24,7 @@ namespace SimGUI
             ID = parent.GetNextComponentName("SOL");
             Background = Brushes.Transparent;
             LoadFootprintFromXml("solenoid_5v");
-            UnmergedNetlist = "RES {r} {1} {2} res=100";
+            UnmergedNetlist = "IND {r} {1} {2} ind=0.5 rser=100\r\nRES {r}.Rdamp {1} {2} res=1000";
             status = Children.OfType<TextBlock>().Single(text => text.Name == "coilState");
             var paths = Children.OfType<Path>();
             paths.Single(path => path.Name == "plunger").RenderTransform = plungerOffset;

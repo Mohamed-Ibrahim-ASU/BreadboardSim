@@ -48,6 +48,9 @@
     <ClCompile Include="Capacitor.cpp">
       <Filter>Source Files\Components</Filter>
     </ClCompile>
+      <ClCompile Include="Inductor.cpp">
+        <Filter>Source Files\Components</Filter>
+      </ClCompile>
     <ClCompile Include="ParameterSet.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

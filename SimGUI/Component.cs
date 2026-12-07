@@ -661,6 +661,9 @@ namespace SimGUI
                 case "Resistor":
                     newComponent = new Resistor(parent, origin);
                     break;
+                case "Inductor":
+                    newComponent = new Inductor(parent, origin);
+                    break;
                 case "SPDT Switch":
                     newComponent = new Switch(parent, origin, true);
                     break;
