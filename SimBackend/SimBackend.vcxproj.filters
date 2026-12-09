@@ -51,6 +51,9 @@
       <ClCompile Include="Inductor.cpp">
         <Filter>Source Files\Components</Filter>
       </ClCompile>
+      <ClCompile Include="AnalogSwitch.cpp">
+        <Filter>Source Files\Components</Filter>
+      </ClCompile>
     <ClCompile Include="ParameterSet.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

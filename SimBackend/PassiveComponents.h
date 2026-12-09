@@ -50,6 +50,27 @@ private:
 	double usingBE = false;
 };
 
+class AnalogSwitch : public Component
+{
+public:
+	std::string GetComponentType() override;
+	int GetNumberOfPins() override;
+	double DCFunction(DCSolver *solver, int f) override;
+	double TransientFunction(TransientSolver *solver, int f) override;
+	double DCDerivative(DCSolver *solver, int f, VariableIdentifier var) override;
+	double TransientDerivative(TransientSolver *solver, int f, VariableIdentifier var) override;
+	void SetParameters(ParameterSet params) override;
+
+private:
+	template<class Solver> double Resistance(Solver *solver) const;
+	template<class Solver> double Function(Solver *solver, int f);
+	template<class Solver> double Derivative(Solver *solver, int f, VariableIdentifier var);
+
+	double OnResistance = 70;
+	double OffResistance = 1e8;
+	bool SelectHigh = false;
+};
+
 class Inductor : public Component
 {
 public:

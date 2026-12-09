@@ -21,6 +21,31 @@ BJT {r}.Q1 {7} {r}.DC {1} type=npn is=19e-15 bf=150 br=7.5 rb=50 re=0.4 rc=0.3</
 <label pin="8" name="Supply"/>
 </model>
 
+<model name="74HC4053 Triple 2-Channel Analog Multiplexer/Demultiplexer" category="Analog" footprint="DIP16">
+<data>ASW {r}.S1a {14} {12} {11} {6} {8} {7} {16} select=0 ron=70 roff=1e8
+ASW {r}.S1b {14} {13} {11} {6} {8} {7} {16} select=1 ron=70 roff=1e8
+ASW {r}.S2a {15} {2} {10} {6} {8} {7} {16} select=0 ron=70 roff=1e8
+ASW {r}.S2b {15} {1} {10} {6} {8} {7} {16} select=1 ron=70 roff=1e8
+ASW {r}.S3a {4} {5} {9} {6} {8} {7} {16} select=0 ron=70 roff=1e8
+ASW {r}.S3b {4} {3} {9} {6} {8} {7} {16} select=1 ron=70 roff=1e8</data>
+<label pin="1" name="2Y1"/>
+<label pin="2" name="2Y0"/>
+<label pin="3" name="3Y1"/>
+<label pin="4" name="3Z"/>
+<label pin="5" name="3Y0"/>
+<label pin="6" name="/E (Enable)"/>
+<label pin="7" name="VEE"/>
+<label pin="8" name="GND"/>
+<label pin="9" name="S3"/>
+<label pin="10" name="S2"/>
+<label pin="11" name="S1"/>
+<label pin="12" name="1Y0"/>
+<label pin="13" name="1Y1"/>
+<label pin="14" name="1Z"/>
+<label pin="15" name="2Z"/>
+<label pin="16" name="VCC"/>
+</model>
+
 <model name="Op-amp (ideal)" category="Analog" footprint="DIP8-SMALLFONT">
 <data>
 OPAMP {r} {r}.inP {r}.inN {6} {4} {7} rin=1e12  vosatn=0 vosatp=0 rout=1

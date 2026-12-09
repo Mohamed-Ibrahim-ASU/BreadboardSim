@@ -41,6 +41,9 @@ void Circuit::ReadNetlist(std::string data)
 			else if (parts[0] == "IND") {
 				AddComponent(parts, new Inductor());
 			}
+			else if (parts[0] == "ASW") {
+				AddComponent(parts, new AnalogSwitch());
+			}
 			else if (parts[0] == "DIODE") {
 				AddComponent(parts, new Diode());
 			}

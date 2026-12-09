@@ -107,6 +107,7 @@
     <ClCompile Include="DCSolver.cpp" />
     <ClCompile Include="Diode.cpp" />
     <ClCompile Include="Inductor.cpp" />
+    <ClCompile Include="AnalogSwitch.cpp" />
     <ClCompile Include="LogicGates.cpp" />
     <ClCompile Include="Math.cpp" />
     <ClCompile Include="Net.cpp" />
