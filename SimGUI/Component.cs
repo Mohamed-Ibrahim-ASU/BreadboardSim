@@ -685,6 +685,12 @@ namespace SimGUI
                 case "Potentiometer":
                     newComponent = new Potentiometer(parent, origin);
                     break;
+                case "Knob Potentiometer":
+                    newComponent = new Potentiometer(parent, origin, data.ComponentType, "potentiometer_knob", new Point(2, -0.85));
+                    break;
+                case "Trimpot":
+                    newComponent = new Potentiometer(parent, origin, data.ComponentType, "potentiometer_trim", new Point(1, -0.85));
+                    break;
                 case "LDR":
                     newComponent = new LDR(parent, origin);
                     break;

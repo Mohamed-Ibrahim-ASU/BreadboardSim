@@ -176,6 +176,32 @@
 
 <path name="pointer" fillcolour="LightBlue" linecolour="LightBlue">M -0.2,2.0 V 1 H 0.2 V 2.0 H -0.2</path>
 </footprint>
+<footprint name="potentiometer_knob">
+<pin number="1" x="0" y="0"/>
+<pin number="2" x="2" y="0"/>
+<pin number="3" x="4" y="0"/>
+
+<path linecolour="Gray" thickness="0.22">M 0,0 V -0.54 M 2,0 V -0.54 M 4,0 V -0.54</path>
+<path fillcolour="#343B43" linecolour="#182027" thickness="0.06">M 0.02,-1.4 H 3.98 Q 4.17,-1.4 4.17,-1.21 V -0.49 Q 4.17,-0.3 3.98,-0.3 H 0.02 Q -0.17,-0.3 -0.17,-0.49 V -1.21 Q -0.17,-1.4 0.02,-1.4 Z</path>
+<path fillcolour="#596572" linecolour="#838E99" thickness="0.04">M 1.55,-0.85 A 0.45,0.45 0 1 1 2.45,-0.85 A 0.45,0.45 0 1 1 1.55,-0.85 Z</path>
+<path name="pointer" fillcolour="WhiteSmoke">M 1.95,-0.97 V -1.22 H 2.05 V -0.97 Z</path>
+<path name="pin1" fillcolour="LightGray" linecolour="DimGray" thickness="0.03">M -0.14,0 A 0.14,0.14 0 1 1 0.14,0 A 0.14,0.14 0 1 1 -0.14,0 Z</path>
+<path name="pin2" fillcolour="LightGray" linecolour="DimGray" thickness="0.03">M 1.86,0 A 0.14,0.14 0 1 1 2.14,0 A 0.14,0.14 0 1 1 1.86,0 Z</path>
+<path name="pin3" fillcolour="LightGray" linecolour="DimGray" thickness="0.03">M 3.86,0 A 0.14,0.14 0 1 1 4.14,0 A 0.14,0.14 0 1 1 3.86,0 Z</path>
+</footprint>
+<footprint name="potentiometer_trim">
+<pin number="1" x="0" y="0"/>
+<pin number="2" x="1" y="0"/>
+<pin number="3" x="2" y="0"/>
+
+<path linecolour="Gray" thickness="0.22">M 0,0 V -0.54 M 1,0 V -0.54 M 2,0 V -0.54</path>
+<path fillcolour="#2873B0" linecolour="#164A75" thickness="0.06">M 0.02,-1.4 H 1.98 Q 2.17,-1.4 2.17,-1.21 V -0.49 Q 2.17,-0.3 1.98,-0.3 H 0.02 Q -0.17,-0.3 -0.17,-0.49 V -1.21 Q -0.17,-1.4 0.02,-1.4 Z</path>
+<path fillcolour="#D4B463" linecolour="#795C24" thickness="0.05">M 0.59,-0.85 A 0.41,0.41 0 1 1 1.41,-0.85 A 0.41,0.41 0 1 1 0.59,-0.85 Z</path>
+<path name="pointer" fillcolour="#543C19">M 0.95,-1.18 H 1.05 V -0.52 H 0.95 Z</path>
+<path name="pin1" fillcolour="LightGray" linecolour="DimGray" thickness="0.03">M -0.14,0 A 0.14,0.14 0 1 1 0.14,0 A 0.14,0.14 0 1 1 -0.14,0 Z</path>
+<path name="pin2" fillcolour="LightGray" linecolour="DimGray" thickness="0.03">M 0.86,0 A 0.14,0.14 0 1 1 1.14,0 A 0.14,0.14 0 1 1 0.86,0 Z</path>
+<path name="pin3" fillcolour="LightGray" linecolour="DimGray" thickness="0.03">M 1.86,0 A 0.14,0.14 0 1 1 2.14,0 A 0.14,0.14 0 1 1 1.86,0 Z</path>
+</footprint>
 <footprint name="spdt_a">
 
 <pin  number="1" x="-1" y="0"/>

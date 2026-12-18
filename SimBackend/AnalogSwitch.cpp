@@ -4,7 +4,8 @@
 
 namespace {
 	// Analog terminals, select, active-low enable, and supply references.
-	enum Pin { A, B, Select, Enable, Ground, NegativeRail, Supply, PinCount };
+	enum Pin { A, B, Select, Enable, Ground, NegativeRail, Supply, BiasGround, PinCount };
+	constexpr double BiasResistance = 1e9;
 }
 
 std::string AnalogSwitch::GetComponentType() {
@@ -38,25 +39,37 @@ template<class Solver> double AnalogSwitch::Resistance(Solver *solver) const {
 
 template<class Solver> double AnalogSwitch::Function(Solver *solver, int f) {
 	double current = solver->GetPinCurrent(this, f);
-	if (f == A)
-		return solver->GetNetVoltage(PinConnections[A]) - solver->GetNetVoltage(PinConnections[B])
-			- Resistance(solver) * current;
-	if (f == B)
-		return current + solver->GetPinCurrent(this, A);
-	return current;
+	double reference = solver->GetNetVoltage(PinConnections[BiasGround]);
+	double voltage = solver->GetNetVoltage(PinConnections[f]) - reference;
+	if (f == A) {
+		double otherVoltage = solver->GetNetVoltage(PinConnections[B]) - reference;
+		return voltage - otherVoltage - Resistance(solver) * (current - voltage / BiasResistance);
+	}
+	if (f == B) {
+		double otherVoltage = solver->GetNetVoltage(PinConnections[A]) - reference;
+		// The path current cancels when summing the two terminal currents.
+		return voltage + otherVoltage - BiasResistance * (current + solver->GetPinCurrent(this, A));
+	}
+	return voltage - BiasResistance * current;
 }
 
 template<class Solver> double AnalogSwitch::Derivative(Solver *solver, int f, VariableIdentifier var) {
 	if (var.type == VariableIdentifier::NET) {
-		if (f == A)
-			return (var.net == PinConnections[A]) - (var.net == PinConnections[B]);
-		return 0;
+		const int reference = var.net == PinConnections[BiasGround];
+		const int ownPin = var.net == PinConnections[f];
+		if (f == A) {
+			const int otherPin = var.net == PinConnections[B];
+			return ownPin - otherPin + (ownPin - reference) * (Resistance(solver) / BiasResistance);
+		}
+		if (f == B)
+			return ownPin + (var.net == PinConnections[A]) - 2 * reference;
+		return ownPin - reference;
 	}
 	if (var.component != this)
 		return 0;
 	if (f == A)
 		return var.pin == A ? -Resistance(solver) : 0;
-	return var.pin == f || (f == B && var.pin == A) ? 1 : 0;
+	return var.pin == f || (f == B && var.pin == A) ? -BiasResistance : 0;
 }
 
 double AnalogSwitch::DCFunction(DCSolver *solver, int f) {

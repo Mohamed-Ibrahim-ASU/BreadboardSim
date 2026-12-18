@@ -199,6 +199,8 @@ namespace SimGUI
             TreeViewItem pot_10k_item = new TreeViewItem();
             pot_10k_item.Header = pot_10k;
             Devices_Input.Items.Add(pot_10k_item);
+            Devices_Input.Items.Add(new TreeViewItem { Header = new ComponentData("Knob Potentiometer", 10000, "10k Knob Potentiometer") });
+            Devices_Input.Items.Add(new TreeViewItem { Header = new ComponentData("Trimpot", 10000, "10k Trimpot") });
 
             ComponentData ldr = new ComponentData("LDR", 0, "LDR");
 
@@ -313,7 +315,7 @@ namespace SimGUI
                     if (pinNumber == 3) return "Collector";
                 }
             }
-            else if (typeName.Contains("potentiometer") || compName.Contains("potentiometer"))
+            else if (c is Potentiometer)
             {
                 if (pinNumber == 1) return "Terminal 1";
                 if (pinNumber == 2) return "Wiper";
@@ -521,7 +523,7 @@ private void UpdateHoverBox(Point mousePos)
             if (parentComponent is XYProbe) devTip = "[Parametric Trace]";
 
             string livePotPct = "";
-            if (parentComponent != null && parentComponent.ComponentType.ToLower().Contains("potentiometer"))
+            if (parentComponent is Potentiometer)
             {
                 object compTip = parentComponent.ToolTip;
                 string compTipStr = "";
@@ -564,6 +566,11 @@ private void UpdateHoverBox(Point mousePos)
             }
 
             string finalText = string.IsNullOrEmpty(devTip) && parentComponent != null ? parentComponent.ID : devTip;
+            if (pinNumber == -1 && parentComponent is Potentiometer)
+            {
+                finalText = $"{parentComponent.ID} · {parentComponent.ComponentType}\n" +
+                    $"{parentComponent.ComponentValue.ToFixedString()}\nPosition: {livePotPct}";
+            }
             bool simHasData = CurrentSimulator != null && CurrentSimulator.Results != null && CurrentSimulator.GetNumberOfTicks() > 0;
 
             if (parentComponent != null)
@@ -687,7 +694,7 @@ private void UpdateHoverBox(Point mousePos)
 
                     if (simHasData)
                     {
-                        bool isPot = compNameStr.Contains("potentiometer");
+                        bool isPot = parentComponent is Potentiometer;
                         double potR1 = 0.001, potR2 = 0.001;
                         double potV1 = 0, potVW = 0, potV2 = 0;
                         bool potValid = false;
@@ -1085,7 +1092,7 @@ private void UpdateHoverBox(Point mousePos)
         }
 
         // Components that use SendChangeMessage apply their adjustments live.
-        if (type != "Switch" && type != "Potentiometer" && type != "LDR"
+        if (type != "Switch" && !(c is Potentiometer) && type != "LDR"
             && type != "DipSwitch" && type != "Photodiode"
             && type != "CurrentProbe" && type != "DiffProbe" && type != "Probe" && type != "XYProbe")
         {

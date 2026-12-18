@@ -19,11 +19,24 @@ namespace SimGUI
 {
     public class Potentiometer : VariableComponent
     {
+        private readonly Point pointerCenter;
+
         public Potentiometer(Circuit parent, Point origin)
+            : this(parent, origin, "Potentiometer", "potentiometer", new Point(0, 1.5))
+        {
+        }
+
+        internal Potentiometer(Circuit parent, Point origin, string componentType, string footprint, Point pointerCenter)
             : base(parent, origin)
         {
-            ComponentType = "Potentiometer";
-            LoadFootprintFromXml("potentiometer");
+            this.pointerCenter = pointerCenter;
+            ComponentType = componentType;
+            LoadFootprintFromXml(footprint);
+            if (footprint != "potentiometer")
+            {
+                Canvas.SetLeft(AdjustmentPanel, PinPositions[2].X - PanelWidth / 2);
+                Canvas.SetTop(AdjustmentPanel, PinPositions[2].Y + 0.55);
+            }
             ComponentValue = new Quantity("res", "Resistance", "Ω");
             ComponentValue.AllowNegative = false;
             ComponentValue.AllowZero = false;
@@ -48,7 +61,7 @@ namespace SimGUI
             {
                 if (p.Name == "pointer")
                 {
-                    p.RenderTransform = new RotateTransform(newValue * 150 - 75,0,1.5);
+                    p.RenderTransform = new RotateTransform(newValue * 150 - 75, pointerCenter.X, pointerCenter.Y);
                 }
             }
             ToolTip = (SetPoint * 100).ToString("F1") + "%";
